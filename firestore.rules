@@ -1,0 +1,29 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Helper function to check if the user is authenticated
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    // Helper function to check if the caller owns the user resource
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    // Match users collection
+    match /users/{userId} {
+      allow read, write: if isOwner(userId);
+
+      // Match workspaces subcollection
+      match /workspaces/{workspaceId} {
+        allow read, write: if isOwner(userId);
+      }
+
+      // Match chats subcollection
+      match /chats/{chatId} {
+        allow read, write: if isOwner(userId);
+      }
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Zarch",
+  "description": "Zarch is an AI-powered code builder platform where you can build, preview, and deploy applications simply by chatting with AI.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
